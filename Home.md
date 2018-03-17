@@ -1,6 +1,6 @@
 Welcome to the python-etce wiki!
 
-ETCE is the *Extendable Test Control Environment*, a Pure Python package for efficiently writing and running [EMANE](https://github.com/adjacentlink/emane.git) emulations. ETCE was initially developed as Adjacent Link's internal tool for performing EMANE regression tests. This lineage remains clear through the interchangeable use of *test* and *emulation* used throughout ETCE code and documentation.
+ETCE is the *Extendable Test Control Environment*, a Pure Python package for efficiently writing and running [EMANE](https://github.com/adjacentlink/emane.git) emulations. ETCE was initially developed as Adjacent Link's internal tool for performing EMANE regression tests. This lineage remains clear through the interchangeable use of *test* and *emulation* throughout ETCE code and documentation.
 
 Some key terms:
 
