@@ -1,7 +1,7 @@
-ETCE organizes EMANE scenarios into an *ETCE Test Directory*. An ETCE Test Directory:
+ETCE organizes EMANE scenarios into *ETCE Test Directories*. An ETCE Test Directory:
 
 * Requires a `test.xml` file that, minimally, contains a name and description
-   of the scenrio.
+   of the scenario.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -13,11 +13,12 @@ ETCE organizes EMANE scenarios into an *ETCE Test Directory*. An ETCE Test Direc
     node sends two 512 byte packets/second for 60 seconds. Tests basic
     functionality.
   </description>
+</test>
 ```
 
 
-* Requires a `steps.xml` file that defines the sequence of Wrapper actions
-   into a user defined set of steps:
+* Requires a `steps.xml` file that organizes the test's Wrapper actions
+  into a sequence of user defined tests.
 
 
 ```xml
