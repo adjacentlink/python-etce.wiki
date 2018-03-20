@@ -1,7 +1,6 @@
 ETCE organizes EMANE scenarios into *ETCE Test Directories*. An ETCE Test Directory:
 
-* Requires a `test.xml` file that, minimally, contains a name and description
-   of the scenario.
+* Requires a `test.xml` file with a name and description of the scenario.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -17,8 +16,8 @@ ETCE organizes EMANE scenarios into *ETCE Test Directories*. An ETCE Test Direct
 ```
 
 
-* Requires a `steps.xml` file that organizes the test's Wrapper actions
-  into a sequence of user defined tests.
+* Requires a `steps.xml` file that organizes the test's sequence
+  of Wrapper invocations into a sequence of user defined steps.
 
 
 ```xml
@@ -68,17 +67,15 @@ ETCE organizes EMANE scenarios into *ETCE Test Directories*. An ETCE Test Direct
 ```
 $> tree -d rfpipe.basic.published
 rfpipe.basic.published
-|-- helper
-|-- node-001
-|-- node-002
-|-- node-003
-|-- node-004
+|__ helper
+|__ node-001
+|__ node-002
+|__ node-003
+|__ node-004
 ```
 
-
-Use the `etce-test list` command to query the names and details of Test
-Directories in any hieararchy of tests.
-
+Use the `etce-test list` command to query Test Directory details. `etce-test` walks
+the provided path to discover all Test Directories contained in the directory tree. 
 
 ```
 $> etce-test list emane-tests/regression/internal/rfpipe
@@ -91,7 +88,7 @@ rfpipe.mobility_rssi
 rfpipe.p2p_uni
 rfpipe.runtimeconfig
 
-$> etce-test list emane-tests/regression/internal/rfpipe/basic -v
+$> etce-test list -v emane-tests/regression/internal/rfpipe/basic
 ------------
 rfpipe.basic
 ------------
