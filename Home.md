@@ -8,6 +8,6 @@ Some key terms:
 
 * Applications are made available to ETCE control through ETCE Wrappers. An [*ETCE Wrapper*](Wrappers) is a dynamically loadable Python module that inherits from the common `Wrapper` base class and encapsulates the specifics of starting and stopping an application. Adjacent Link maintains a [repository](https://github.com/adjacentlink/etce-wrappers-emane) of publicly available wrappers. Users are encouraged to write their own wrappers to extend ETCE.
 
-* Emulations are organized into a set of ETCE [*Test Directories*](Test\ Directories). An ETCE Test Directory is marked by the presence of the required `test.xml` file that names and describes the test. The Test Directory organizes application configuration into subdirectories named by target host. To minimize configuration effort, a test directory may inherit from a common base directory and/or generate configuration files from templates. ETCE uses the [Mako](http://www.makotemplates.org/) library for templating.
+* Emulations are organized into a set of ETCE [[*Test Directories*]]. An ETCE Test Directory is marked by the presence of the required `test.xml` file that names and describes the test. The Test Directory organizes application configuration into subdirectories named by target host. To minimize configuration effort, a test directory may inherit from a common base directory and/or generate configuration files from templates. ETCE uses the [Mako](http://www.makotemplates.org/) library for templating.
 
 
