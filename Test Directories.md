@@ -68,10 +68,57 @@ ETCE organizes EMANE scenarios into *ETCE Test Directories*. An ETCE Test Direct
 $> tree -d rfpipe.basic.published
 rfpipe.basic.published
 |__ helper
+|   |__ emanephyinit.eel
 |__ node-001
+|   |__ mgen.script
+|   |__ otestpointd.xml
+|   |__ otestpoint-recorder.xml
+|   |__ platform.xml
+|   |__ probe-emane-physicallayer.xml
+|   |__ probe-emane-rfpipe.xml
+|   |__ probe-emane-virtualtransport.xml
+|   |__ rfpipemac.xml
+|   |__ rfpipenem.xml
+|   |__ rfpipepcr.xml
+|   |__ transvirtual.xml
 |__ node-002
+|   |__ mgen.script
+|   |__ otestpointd.xml
+|   |__ otestpoint-recorder.xml
+|   |__ platform.xml
+|   |__ probe-emane-physicallayer.xml
+|   |__ probe-emane-rfpipe.xml
+|   |__ probe-emane-virtualtransport.xml
+|   |__ rfpipemac.xml
+|   |__ rfpipenem.xml
+|   |__ rfpipepcr.xml
+|   |__ transvirtual.xml
 |__ node-003
+|   |__ mgen.script
+|   |__ otestpointd.xml
+|   |__ otestpoint-recorder.xml
+|   |__ platform.xml
+|   |__ probe-emane-physicallayer.xml
+|   |__ probe-emane-rfpipe.xml
+|   |__ probe-emane-virtualtransport.xml
+|   |__ rfpipemac.xml
+|   |__ rfpipenem.xml
+|   |__ rfpipepcr.xml
+|   |__ transvirtual.xml
 |__ node-004
+|   |__ mgen.script
+|   |__ otestpointd.xml
+|   |__ otestpoint-recorder.xml
+|   |__ platform.xml
+|   |__ probe-emane-physicallayer.xml
+|   |__ probe-emane-rfpipe.xml
+|   |__ probe-emane-virtualtransport.xml
+|   |__ rfpipemac.xml
+|   |__ rfpipenem.xml
+|   |__ rfpipepcr.xml
+|   |__ transvirtual.xml
+|__ steps.xml
+|__ test.xml
 ```
 
 Use the `etce-test list` command to query Test Directory details. `etce-test` walks
@@ -101,4 +148,12 @@ description:
     basic functionality.
 
 overlays:
+        dtdpath
+        emane_eventservice_device
+        emane_ota_device
+        etce_hostname
+        etce_index
+        etce_log_path
+        subid
+        tun_device
 ```
