@@ -4,12 +4,13 @@ ETCE is the Extendable Test Control Environment, a Pure Python
 framework for efficiently writing and running
 [EMANE](https://github.com/adjacentlink/emane) emulations. ETCE was
 initially developed as Adjacent Link's internal tool for performing
-EMANE regression tests.  It's goal is to automate and organize the
-mechanics of emulation:
+EMANE regression tests. It's goal is to standardize and automate emulation
+workflow:
 
-* Controlling applications across distributed hosts Generating
-* emulation definitions correctly, concisely and in a uniform format
-* Collecting and organizing test outputs
+* Establish a concise and uniform format for defining emulations
+* Control emulation applications across distributed hosts
+* Provide an easy method to bring new applications under automated control
+* Collect and organize test outputs
 
 Some key terms:
 
@@ -30,8 +31,8 @@ Some key terms:
   publicly available wrappers. Users are encouraged to write their own
   wrappers to extend ETCE.
 
-* Emulations are organized into a set of ETCE *[[Test
-  Directories]]*. An ETCE Test Directory is marked by the presence of
+* Emulations are organized into a set of ETCE *[[Test Directories]]*.
+  An ETCE Test Directory is marked by the presence of
   the required `test.xml` file that names and describes the test. The
   Test Directory organizes application configuration into
   subdirectories named by target host. To minimize configuration
