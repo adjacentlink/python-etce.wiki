@@ -9,7 +9,7 @@ workflow:
 
 * Establish a concise and uniform format for defining emulations
 * Control emulation applications across distributed hosts
-* Provide an easy method to bring new applications under automated control
+* Provide a clear method for bringing new applications under automated control
 * Collect and organize test outputs
 
 Some key terms:
