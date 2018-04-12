@@ -2,16 +2,14 @@ ETCE accepts a simple Window INI style configuration file to 1)
 customize a handful of ETCE operational values and 2) provide a place
 for specifying site specific template parameter values.
 
-The default file name is `/tmp/etc/etce.conf` but the directory
-portion of the path can be overridden by setting the `ETCECONFIGDIR`
-environment variable to a different location.
-
-The python-etce packages do not install `etce.conf`, but they do
-include the `etce.conf.example` file shown below. The parameters in
-the `etce` section are commented out and show their default values.
+ETCE looks for the configuration file at `/tmp/etc/etce.conf`.
+python-etce packages do not install `etce.conf`, as it is not
+required. The packages do include an `etce.conf.example` file similar
+to the one shown below. The parameters in the `etce` section are
+commented out and show their default values.
 
 The example values in the `overlays` section are the names of network
-devices used on a specific testbed. The `etce.conf` file tends to
+devices used on a specific host. The `etce.conf` file tends to
 be a good place for specifying site specific template values.
 
 
