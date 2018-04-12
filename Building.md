@@ -9,7 +9,7 @@ repository contains example Wrappers for several EMANE, OpenTestPont and Linux
 applications. These provide essential out-of-the-box ETCE functionality.
 
 The ETCE tools look for Wrappers in the default location `/opt/etce/wrappers`,
-but see the description for `WRAPPER_DIRECTORY` in [etce.conf].
+but see the description for `WRAPPER_DIRECTORY` in [[etce.conf]].
 
 To install wrappers:
 
