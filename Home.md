@@ -1,5 +1,8 @@
 Welcome to the python-etce wiki!
 
+Latest stable version: 1.0.3
+[[Release Notes]]
+
 ETCE is the Extendable Test Control Environment, a Pure Python
 framework for efficiently writing and running
 [EMANE](https://github.com/adjacentlink/emane) emulations. ETCE was
@@ -39,7 +42,4 @@ Some key terms:
   effort, a test directory may inherit from a common base directory
   and/or generate configuration files from templates. ETCE uses the
   [Mako](http://www.makotemplates.org/) library for templating.
-
-Latest stable version: 1.0.3
-[Release Notes]
 
