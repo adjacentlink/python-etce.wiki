@@ -40,4 +40,6 @@ Some key terms:
   and/or generate configuration files from templates. ETCE uses the
   [Mako](http://www.makotemplates.org/) library for templating.
 
+Latest stable version: 1.0.3
+[Release Notes]
 
