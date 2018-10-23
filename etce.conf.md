@@ -2,7 +2,7 @@ ETCE accepts a simple Window INI style configuration file to 1)
 customize a handful of ETCE operational values and 2) provide a place
 for specifying site specific template parameter values.
 
-ETCE looks for the configuration file at `/tmp/etc/etce.conf`.
+ETCE looks for the configuration file at `/etc/etce/etce.conf`.
 python-etce packages do not install `etce.conf`, as it is not
 required. The packages do include an `etce.conf.example` file similar
 to the one shown below. The parameters in the `etce` section are
