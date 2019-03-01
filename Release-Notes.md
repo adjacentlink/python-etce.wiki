@@ -1,3 +1,15 @@
+### 1.1.3
+
+* Add etce-populate-knownhosts script to assist adding field node keys to ssh known_hosts in a format paramiko clients can parse.
+
+
+### 1.1.2
+
+* Add ParameterConverter class to detect, warn and automatically convert LXC parameters from their LXC version 2 to version 3 names.
+
+* Add an optional attribute "type" to test file overlay and overlaylist argument. type accepts enumerated values string,bool,int or float to explicitly declare the overlay value's type. This fixes cases where the automatic type conversion doesn't work as desired. As an example, a numeric value with leading zeros: 00034, will be converted to an integer 34 internally. For string fields where the leading zeros are required, setting attribute type=string solves the issue.
+
+
 ### 1.1.1
 
 * Change the WrapperContext run and daemonize methods to find, print and run the absolute name of the application name requested by the wrapper. The context searches the environment PATH directories and then a list of optional `extra_paths` provided by the wrapper to find the requested command.

@@ -31,7 +31,7 @@ cd python-etce
 ./autogen.sh
 ./configure
 make rpm
-sudo yum install dist/python-etce-0.1.1-1.noarch.rpm
+sudo yum install dist/python-etce-*.rpm
 ```
 
 ## Fedora 27
@@ -44,7 +44,7 @@ cd python-etce
 ./autogen.sh
 ./configure
 make rpm
-sudo dnf install dist/python-etce-0.1.1-1.noarch.rpm
+sudo dnf install dist/python-etce-*.rpm
 ```
 
 ## Ubuntu 14.04
@@ -57,7 +57,7 @@ cd python-etce
 ./autogen.sh
 ./configure
 make deb
-sudo dpkg -i deb_dist/python-etce_1.0.1-1_all.deb
+sudo dpkg -i deb_dist/python-etce_*.deb
 sudo apt-get install -f
 ```
 
@@ -71,6 +71,6 @@ cd python-etce
 ./autogen.sh
 ./configure
 make deb
-sudo dpkg -i deb_dist/python-etce_1.0.1-1_all.deb
+sudo dpkg -i deb_dist/python-etce_*.deb
 sudo apt-get install -f
 ```
