@@ -1,6 +1,6 @@
 * [[Home]]
+* [[Getting Started]]
 * [[Test Directories]]
 * [[Wrappers]]
 * [[etce.conf]]
-* [[Building]]
 * [[Copyright]]
