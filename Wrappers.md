@@ -62,6 +62,8 @@ class Wrapper:
         raise NotImplementedError('Wrapper.stop')
 ```
 
+Here is an example for running the Linux `top`:
+
 
 ```Python
 class Top(Wrapper):
@@ -99,9 +101,6 @@ class Top(Wrapper):
 Use the `etce-wrapper` application to query details about installed wrappers.
 
 ```
-$> etce-wrapper path
-/opt/etcewrappers
-
 $> etce-wrapper list
 emane.emane
 emane.emanecommand
@@ -118,8 +117,6 @@ $> etce-wrapper list -v utils.top
 ---------
 utils.top
 ---------
-path:
-  /opt/etcewrappers
 description:
 
     Periodically log information from the Linux "top" command.
