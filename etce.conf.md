@@ -3,15 +3,11 @@ customize a handful of ETCE operational values and 2) provide a place
 for specifying site specific template parameter values.
 
 ETCE looks for the configuration file at `/etc/etce/etce.conf`.
-python-etce packages do not install `etce.conf`, as it is not
-required. The packages do include an `etce.conf.example` file similar
-to the one shown below. The parameters in the `etce` section are
-commented out and show their default values.
-
-The example values in the `overlays` section are the names of network
-devices used on a specific host. The `etce.conf` file tends to
-be a good place for specifying site specific template values.
-
+python-etce packages do not install `etce.conf`, as it is not required
+and the default values should be fine for most cases. The packages do
+include an `etce.conf.example` file similar to the one shown
+below. The parameters in the `etce` section are commented out and show
+their default values.
 
 ```
 ##################################################
@@ -34,12 +30,6 @@ be a good place for specifying site specific template values.
 
 [etce]
 ##################################################
-#
-# ETCE Wrappers are dynamically loadable Python
-# modules that can be called to execute individual
-# ETCE test steps. The WRAPPER_DIRECTORY takes
-# a colon separated set of directory names
-# that are searched, in order, for Wrappers.
 #
 # ETCE uses the WORK_DIRECTORY as the destination
 # of most of the files it generates. It organizes
@@ -64,32 +54,23 @@ be a good place for specifying site specific template values.
 #
 ##################################################
 #WORK_DIRECTORY=/tmp/etce
-#WRAPPER_DIRECTORY=/opt/etce/wrappers
 
 
 ##################################################
 #
-# ETCE organizes test configuration files into
-# Test Directories. Within each Test Directory
-# subdirectories are named for the host where
-# the contained configuration is used. Host
-# subdirectories can be generated from template
-# directories containing configuration files
-# with values that are filled in for each host.
-# ETCE identifies template directories by
-# the TEMPLATE_DIRECTORY_SUFFIX - for example
-# "rfpipe.tpl".
-#
-# The Test Directory test.xml file specifies 
-# any template files or directories included
-# in the test definition. The template file
-# and directory elements in test.xml both accept
-# an optional "hostname_format" attribute that
-# describes the way host name subdirectories are 
-# generated in the published test definition -
-# usually differentiated by the reserved "etce_index"
-# value. The DEFAULT_ETCE_HOSTNAME_FORMAT parameter
-# defines the value hostname_format value.
+# The Test Directory test.xml file may, optionally,
+# reference template directories that
+# are used to generate repeated test directory
+# subdirectories against a list of numeric
+# indices. By default, subdirectories generated
+# from a template directory are named by taking
+# the template directory name, dropping the
+# mandatory '.tpl' suffix and adding a '-' and numeric
+# suffix TEMPLATE_HOSTNUMBER_DIGITS wide and
+# filled in with the corresponding index number.
+# This built-in subdirectory name format may
+# be overridden by the 'hostname_format' attribute
+# of the directory element in the test.xml file.
 # 
 # When generating configuration files from templates,
 # ETCE relies on overlay template values specified
@@ -100,10 +81,18 @@ be a good place for specifying site specific template values.
 # names that ETCE will accept from environment
 # variables.
 #
+# ETCE Wrappers that launch applications
+# requiring elevated privilege can ask ETCE to run
+# requested commands with sudo. This mechanism is
+# aimed at creating a non-root user that
+# can run emulations - still under investigation.
+# Set IGNORE_RUN_WITH_SUDO=yes (the default) to
+# globally ignore wrapper sudo requests.
+#
 ##################################################
-#DEFAULT_ETCE_HOSTNAME_FORMAT=node-${'%03d' % etce_index}
-#TEMPLATE_DIRECTORY_SUFFIX=tpl
+#TEMPLATE_HOSTNUMBER_DIGITS=3
 #ENV_OVERLAYS_ALLOW=
+#IGNORE_RUN_WITH_SUDO=yes
 
 
 [overlays]

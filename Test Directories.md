@@ -26,35 +26,26 @@ ETCE organizes EMANE scenarios into *ETCE Test Directories*. An ETCE Test Direct
   <using package="emane"/>
   <using package="otestpoint"/>
   <using package="utils"/>
+  
   <step name="emane.start">
     <run wrapper="emane"/>
-    <run wrapper="top"/>
   </step>
-  <step name="initialcondition">
-    <run wrapper="emanephyinit">
-      <arg name="eventservicedevice" value="${emane_eventservice_device}"/>
-    </run>
-    <run wrapper="emanecommand"/>
+  <step name="routing.start">
+    <run wrapper="olsrd"/>
   </step>
   <step name="otestpoint.start">
     <run wrapper="otestpointrecorder"/>
     <run wrapper="otestpointd"/>
+    <run wrapper="otestpointbroker"/>
   </step>
   <step name="run">
+    <run wrapper="emaneeventd"/>
     <run wrapper="emaneeventservice"/>
+    <run wrapper="gpsd"/>
     <run wrapper="mgen"/>
   </step>
-  <step name="otestpoint.stop">
-    <stop wrapper="otestpointrecorder"/>
-    <stop wrapper="otestpointd"/>
-  </step>
-  <step name="emanesh.snapshot">
+  <step name="emane.snapshot">
     <run wrapper="emaneshsnapshot"/>
-  </step>
-  <step name="emane.stop">
-    <stop wrapper="top"/>
-    <stop wrapper="emane"/>
-    <stop wrapper="emaneeventservice"/>
   </step>
 </steps>
 ```

@@ -3,23 +3,6 @@ ETCE source. The python-etce git repository *master* branch always contains
 the latest release.  Older versions will be available as tags. Use the
 *develop* branch for access to the latest non-stable source.
 
-Also, the
-[etce-emane-wrappers](https://github.com/adjacentlink/etce-wrappers-emane)
-repository contains example Wrappers for several EMANE, OpenTestPont and Linux
-applications. These provide essential out-of-the-box ETCE functionality.
-
-The ETCE tools look for Wrappers in the default location `/opt/etce/wrappers`,
-but see the description for `WRAPPER_DIRECTORY` in [[etce.conf]].
-
-To install wrappers:
-
-```
-sudo mkdir -p /opt/etce
-
-cd /opt/etce
-sudo git clone https://github.com/adjacentlink/etce-wrappers-emane wrappers
-```
-
 
 ## Centos 7
 
@@ -34,7 +17,7 @@ make rpm
 sudo yum install dist/python-etce-*.rpm
 ```
 
-## Fedora 27
+## Fedora 29
 
 ```
 sudo dnf -y install libtool automake autoconf rpm-build python2-setuptools
@@ -47,7 +30,8 @@ make rpm
 sudo dnf install dist/python-etce-*.rpm
 ```
 
-## Ubuntu 14.04
+
+## Ubuntu 16.04
 
 ```
 sudo apt-get install libtool autoconf automake debhelper python-setuptools python-stdeb
@@ -61,7 +45,8 @@ sudo dpkg -i deb_dist/python-etce_*.deb
 sudo apt-get install -f
 ```
 
-## Ubuntu 16.04
+
+## Ubuntu 18.04
 
 ```
 sudo apt-get install libtool autoconf automake debhelper python-setuptools python-stdeb
