@@ -172,10 +172,10 @@ logging period is set to 10 seconds:
 Use the `etce-wrapper` application to query details about installed wrappers.
 
 ```
-$> etce-wrapper path
+[etceuser@host]$ etce-wrapper path
 /opt/etcewrappers
 
-$> etce-wrapper list
+[etceuser@host]$ etce-wrapper list
 emane.emane
 emane.emanecommand
 emane.emaneeventservice
@@ -187,7 +187,7 @@ utils.sysctlutil
 utils.top
 utils.zebra
 
-$> etce-wrapper list -v utils.top
+[etceuser@host]$ etce-wrapper list -v utils.top
 ---------
 utils.top
 ---------

@@ -56,7 +56,7 @@ ETCE organizes EMANE scenarios into *ETCE Test Directories*. An ETCE Test Direct
 
 
 ```
-$> tree -d rfpipe.basic.published
+[etceuser@host]$ tree -d rfpipe.basic.published
 rfpipe.basic.published
 |__ helper
 |   |__ emanephyinit.eel
@@ -116,7 +116,7 @@ Use the `etce-test list` command to query Test Directory details. `etce-test` wa
 the provided path to discover all Test Directories contained in the directory tree. 
 
 ```
-$> etce-test list emane-tests/regression/internal/rfpipe
+[etceuser@host]$ etce-test list emane-tests/regression/internal/rfpipe
 rfpipe.basic
 rfpipe.flowcontrol
 rfpipe.latency
@@ -126,7 +126,7 @@ rfpipe.mobility_rssi
 rfpipe.p2p_uni
 rfpipe.runtimeconfig
 
-$> etce-test list -v emane-tests/regression/internal/rfpipe/basic
+[etceuser@host]$ etce-test list -v emane-tests/regression/internal/rfpipe/basic
 ------------
 rfpipe.basic
 ------------
