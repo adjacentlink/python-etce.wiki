@@ -89,9 +89,8 @@ configuration restrictions. These are noted in the discussion below.
 
 ETCE requires an [RSA
 key](https://github.com/paramiko/paramiko/issues/865) for
-operation. Use `ssh-keygen` to generate a new key. The snippet below,
-creates a 4096 bit key named `your_key_name`. Replace this with your
-own name or accept the default name, `id_rsa`.
+operation. Use `ssh-keygen` to generate a new key. The example below
+creates a 4096 bit key named `your_key_name`:
 
 ```
 [etceuser@host]$ ssh-keygen -b 4096 -t rsa
@@ -124,9 +123,9 @@ The key's randomart image is:
 ### Add The Key To `authorized_keys`
 
 `sshd` consults a file listing the set of public keys it accepts when
-a connection and authentication attempt occurs.  The default file
-location is `.ssh/authorized_keys` in the home directory of the target
-user account.
+a connection and authentication attempt occurs.  The default file is
+`.ssh/authorized_keys` in the home directory of the target user
+account.
 
 The [ETCE Tutorial](https://github.com/adjacentlink/python-etce-tutorial/wiki),
 executes on your local machine. The EMANE demonstrations in the
@@ -143,11 +142,11 @@ file for yourself and for root:
 ### SSH Config
 
 The `etce-test` application accepts an `sshkey` argument to name the
-key to use when running tests. Alternatively, ETCE also accepts a
-key specified in your SSH configuration file. This `Host` stanza,
-added to the end of `~/.ssh/config`, will select `your_key_name` for
-public key authentication when connecting to host not covered by any
-previous rule:
+key to use when running tests. Alternatively, ETCE recognizes keys
+specified by your SSH configuration file. When added to the end of
+`~/.ssh/config`, this `Host` stanza selects `your_key_name` for public
+key authentication when connecting to a host not covered by any previous
+`Host` rule in the file:
 
 ```
 Host *
