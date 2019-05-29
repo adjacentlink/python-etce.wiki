@@ -74,16 +74,15 @@ latest non-stable source.
 
 ETCE connects to worker nodes via SSH using public key authentication.
 This section decribes the steps for configuring SSH to use with
-ETCE - generating an SSH key and adding it to the set of authorized
-keys for each server side user account that ETCE will use for running
-tests. Consult the `ssh-keygen` and `sshd` man pages for detailed
-information.
+ETCE. Consult the `ssh-keygen`, `sshd` and `ssh_config` man pages for
+detailed information.
 
-It's important to note - ETCE uses
-[Paramiko](http://www.paramiko.org/), a Python interface to SSH, to
-implement the client side of SSH connections. The Paramiko based
-client is not identical to the `ssh` command line client and imposes
-some restrictions. These are noted in the discussion below.
+It's important to note that ETCE uses
+[Paramiko](http://www.paramiko.org/) to implement SSH client side
+connections. The Paramiko based client is not identical to the `ssh`
+command line application. To support the versions of Paramiko
+available on target Linux distros, the ETCE client imposes some SSH
+configuration restrictions. These are noted in the discussion below.
 
 
 ### Generate an RSA Public Key
@@ -91,8 +90,8 @@ some restrictions. These are noted in the discussion below.
 ETCE requires an [RSA
 key](https://github.com/paramiko/paramiko/issues/865) for
 operation. Use `ssh-keygen` to generate a new key. The snippet below,
-creates the key `your_key_name`. Replace this with your own name or
-accept the default name, `id_rsa`.
+creates a 4096 bit key named `your_key_name`. Replace this with your
+own name or accept the default name, `id_rsa`.
 
 ```
 [etceuser@host]$ ssh-keygen -b 4096 -t rsa
@@ -124,16 +123,16 @@ The key's randomart image is:
 
 ### Add The Key To `authorized_keys`
 
-On the SSH server, `sshd` consults a file listing the set of public
-keys it accepts when a connection and authentication attempt occurs.
-The default file location is .ssh/authorized_keys in the home
-directory of the target user account.
+`sshd` consults a file listing the set of public keys it accepts when
+a connection and authentication attempt occurs.  The default file
+location is `.ssh/authorized_keys` in the home directory of the target
+user account.
 
 The [ETCE Tutorial](https://github.com/adjacentlink/python-etce-tutorial/wiki),
 executes on your local machine. The EMANE demonstrations in the
 tutorial require privileged access to launch `emane`. In order to work
 through the tutorial, add your public key to the `authorized_keys`
-file for yourself and for the `root` user:
+file for yourself and for root:
 
 ```
 [etceuser@host]$ cat /home/etceuser/.ssh/your_key_name.pub >> /home/etceuser/.ssh/authorized_keys
@@ -144,11 +143,11 @@ file for yourself and for the `root` user:
 ### SSH Config
 
 The `etce-test` application accepts an `sshkey` argument to name the
-key to use when running tests. This can become tedious though. ETCE
-will also accept a key specified in your SSH configuration file. This
-`Host` stanza, added to the end of `~/.ssh/config`, will select
-`your_key_name` for public key authentication when connecting to host
-not covered by any previous rule:
+key to use when running tests. Alternatively, ETCE also accepts a
+key specified in your SSH configuration file. This `Host` stanza,
+added to the end of `~/.ssh/config`, will select `your_key_name` for
+public key authentication when connecting to host not covered by any
+previous rule:
 
 ```
 Host *
@@ -165,8 +164,8 @@ restrictions of the ETCE based Paramiko SSH client. The
 `HostKeyAlgorithms` setting indicates to servers that RSA is your
 preferred algorithm. `HashKnownHosts no` prevents entries in the local
 `known_hosts` file from being
-[hashed](https://github.com/paramiko/paramiko/issues/1263).  ETCE
-recognized entries will appear this way:
+[hashed](https://github.com/paramiko/paramiko/issues/69).  ETCE
+recognized entries appear this way:
 
 ```
 HOSTNAME1 ssh-rsa AAAAB3NzaC1yc2EAAA...
