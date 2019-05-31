@@ -18,7 +18,7 @@ An ETCE Test Directory:
 
 
 * Requires a `steps.xml` file that organizes the test's sequence of
-  [Wrapper](Wrappers) invocations into a sequence of user defined
+  [Wrapper](Extending ETCE) invocations into a sequence of user defined
   steps.
 
 

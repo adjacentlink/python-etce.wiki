@@ -28,7 +28,7 @@ Some key ideas:
   physical or virtual host reachable from the control host via public
   key authentication.
 
-* Emulations are organized into a set of ETCE *[[Test Directories]]*.
+* Emulations are organized into a set of ETCE [*Test Directories*](Using ETCE).
   An ETCE Test Directory is marked by the presence of the required
   `test.xml` file that, minimally, names and describes the test. The
   Test Directory organizes application configuration into
@@ -39,7 +39,7 @@ Some key ideas:
   [Mako](http://www.makotemplates.org/) library for templating.
 
 * ETCE controls applications on worker nodes through ETCE Wrappers. An
-  [*ETCE Wrapper*](Wrappers) is a dynamically loadable Python module
+  [*ETCE Wrapper*](Extending ETCE) is a dynamically loadable Python module
   that implements a common `Wrapper` API and encapsulates the
   specifics of configuring, starting and stopping an application. ETCE
   ships with a set of Wrappers useful for running EMANE
