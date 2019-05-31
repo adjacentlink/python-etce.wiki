@@ -1,6 +1,6 @@
 * [[Home]]
 * [[Getting Started]]
-* [[Test Directories]]
-* [[Wrappers]]
+* [[Using ETCE]]
+* [[Extending ETCE]]
 * [[etce.conf]]
 * [[Copyright]]

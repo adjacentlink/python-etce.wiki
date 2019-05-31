@@ -1,24 +1,10 @@
-Users are encouraged to extend ETCE to manage new applications. Doing so
-requires an understanding of two concepts:
-
- * [Wrappers](#wrappers)
- * [Wrapper Context](#wrapper-context)
-
-
-
-### Wrappers
 An *ETCE Wrapper* encapsulates the details of configuring, starting
-and stopping a single application (the *wrapped* application).
-Wrappers are installed in a known (configurable) location on ETCE
-Field Nodes.  The Control Node marshalls Field members through a
-sequence of user defined steps that dynamically load wrappers to start
-and stop their wrapped applications.  Users extend ETCE by writing
-new application Wrappers.
-
-Each Wrapper is a Python class that inherits from the common `Wrapper`
-base class. Wrappers typically utilize the WrapperContext object
-passed as the `ctx` argument to most of its methods to perform common
-tasks.
+and stopping a single application (the *wrapped* application).  Each
+Wrapper is a Python class that inherits from the common `Wrapper` base
+class. Wrappers are installed in a known (configurable) location on
+ETCE Field Nodes.  The Control Node dynamically loads wrappers to
+start and stop applications on Field members. Users extend ETCE by
+writing Wrappers for new applications.
 
 
 ```Python
@@ -76,29 +62,13 @@ class Wrapper:
         raise NotImplementedError('Wrapper.stop')
 ```
 
-
-Here is an example Wrapper written to run and Linux `top` command
-and log it's output on a periodic interval. The Top Wrapper performs
-a number of typical tasks that are worth noting:
-
-
-* The Wrapper registers an input file (`top.flag`) in the `register` method
-  and checks for its presence at the beginning of the `run` method 
-  in order to proceed executing `top`. The reserved WrapperContext argument,
-  `ctx.args.infile` passes the full path name to the input file when it
-  it exists, `None` otherwise.
-* The Wrapper registers an argument `periodsecs`.
-* The Wrapper utilizes the WrapperContext `daemon` call to run top.
-  Most Wrappers start a daemonized application.
-* The Wrapper calls ctx.stop() to stop the application.
+Here is an example for running the Linux `top`:
 
 
 ```Python
 class Top(Wrapper):
     """
     Periodically log information from the Linux "top" command.
-    The input file is an empty file (a "flag"). The wrapper runs
-    top when the file is present.
     """
     def register(self, registrar):
         registrar.register_argument('periodsecs',
@@ -128,53 +98,9 @@ class Top(Wrapper):
         ctx.stop()
 ```
 
-Every ETCE Test Directory contains a `steps.xml` file that organizes
-the tests's Wrapper run and stop invocations into a sequence of user
-defined steps.  This example shows use of the top wrapper where the
-logging period is set to 10 seconds:
-
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<steps>
-  <using package="emane"/>
-  <using package="otestpoint"/>
-  <using package="utils"/>
-  <step name="emane.start">
-    <run wrapper="emane"/>
-  </step>
-  <step name="initialcondition">
-    <run wrapper="emanephyinit">
-      <arg name="eventservicedevice" value="${emane_eventservice_device}"/>
-    </run>
-  </step>
-  <step name="testpoint.start">
-    <run wrapper="otestpointd"/>
-    <run wrapper="otestpointrecorder"/>
-    <run wrapper="top">
-      <arg name="periodsecs" value="10"/>
-    </run>
-  </step>
-  <step name="run">
-    <run wrapper="mgen"/>
-  </step>
-  <step name="testpoint.stop">
-    <stop wrapper="top"/>
-    <stop wrapper="otestpointrecorder"/>
-    <stop wrapper="otestpointd"/>
-  </step>
-  <step name="emane.stop">
-    <stop wrapper="emane"/>
-  </step>
-</steps>
-```
-
 Use the `etce-wrapper` application to query details about installed wrappers.
 
 ```
-[etceuser@host]$ etce-wrapper path
-/opt/etcewrappers
-
 [etceuser@host]$ etce-wrapper list
 emane.emane
 emane.emanecommand
@@ -191,13 +117,9 @@ utils.zebra
 ---------
 utils.top
 ---------
-path:
-  /opt/etcewrappers
 description:
 
     Periodically log information from the Linux "top" command.
-    The input file is an empty file (a "flag"). The wrapper runs
-    top when the file is present.
 
 input file name:
       top.flag
@@ -208,9 +130,6 @@ arguments:
                 the number of seconds to sleep/wait between readings.
                 default: 5
 ```
-
-
-### Wrapper Context
 
 ETCE passes a `WrapperContext` object to most Wrapper methods. The
 context provides access to registered file name and argument values
