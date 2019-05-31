@@ -1,4 +1,5 @@
-ETCE organizes EMANE scenarios into *ETCE Test Directories*. An ETCE Test Directory:
+ETCE organizes EMANE scenarios into *ETCE Test Directories*.
+An ETCE Test Directory:
 
 * Requires a `test.xml` file with a name and description of the scenario.
 
@@ -16,43 +17,42 @@ ETCE organizes EMANE scenarios into *ETCE Test Directories*. An ETCE Test Direct
 ```
 
 
-* Requires a `steps.xml` file that organizes the test's sequence
-  of Wrapper invocations into a sequence of user defined steps.
+* Requires a `steps.xml` file that organizes the test's sequence of
+  [Wrapper](Wrappers) invocations into a sequence of user defined
+  steps.
 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <steps>
-  <using package="emane"/>
-  <using package="otestpoint"/>
-  <using package="utils"/>
-  
   <step name="emane.start">
-    <run wrapper="emane"/>
+    <run wrapper="emane.emane"/>
   </step>
   <step name="routing.start">
-    <run wrapper="olsrd"/>
+    <run wrapper="utils.olsrd"/>
   </step>
   <step name="otestpoint.start">
-    <run wrapper="otestpointrecorder"/>
-    <run wrapper="otestpointd"/>
-    <run wrapper="otestpointbroker"/>
+    <run wrapper="otestpoint.otestpointrecorder"/>
+    <run wrapper="otestpoint.otestpointd"/>
+    <run wrapper="otestpoint.otestpointbroker"/>
   </step>
   <step name="run">
-    <run wrapper="emaneeventd"/>
-    <run wrapper="emaneeventservice"/>
-    <run wrapper="gpsd"/>
-    <run wrapper="mgen"/>
+    <run wrapper="emane.emaneeventd"/>
+    <run wrapper="emane.emaneeventservice"/>
+    <run wrapper="utils.gpsd"/>
+    <run wrapper="utils.mgen"/>
   </step>
   <step name="emane.snapshot">
-    <run wrapper="emaneshsnapshot"/>
+    <run wrapper="emane.emaneshsnapshot"/>
   </step>
 </steps>
 ```
 
 
 * Organizes scenario configuration files into subdirectories named
-  for the host on which they run.
+  for the host on which they run. Files in the host directories
+  conform to input file names recognized by the test Wrappers
+  and trigger Wrapper execution when present.
 
 
 ```
@@ -112,11 +112,19 @@ rfpipe.basic.published
 |__ test.xml
 ```
 
-Use the `etce-test list` command to query Test Directory details. `etce-test` walks
-the provided path to discover all Test Directories contained in the directory tree. 
+Use the `etce-test list` command to query Test Directory
+details. `etce-test` walks the provided path to discover all Test
+Directories contained in the directory tree.
 
 ```
-[etceuser@host]$ etce-test list emane-tests/regression/internal/rfpipe
+[etceuser@host]$ etce-test list emane-tests/regression/internal
+80211abg.basic
+80211abg.flowcontrol
+80211abg.ipv6_p2p_uni
+80211abg.mesh_sa_voice_video.11mbps
+ ...
+noisetest.test6
+otafrag.latency
 rfpipe.basic
 rfpipe.flowcontrol
 rfpipe.latency
@@ -126,7 +134,7 @@ rfpipe.mobility_rssi
 rfpipe.p2p_uni
 rfpipe.runtimeconfig
 
-[etceuser@host]$ etce-test list -v emane-tests/regression/internal/rfpipe/basic
+[etceuser@host]$ etce-test list -v emane-tests/regression/internal rfpipe.basic
 ------------
 rfpipe.basic
 ------------
