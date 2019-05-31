@@ -49,54 +49,25 @@ An ETCE Test Directory:
 ```
 
 
-* Organizes scenario configuration files into subdirectories named
-  for the host on which they run. Files in the host directories
-  conform to input file names recognized by the test Wrappers
-  and trigger Wrapper execution when present.
+* Organizes scenario configuration files into subdirectories named for
+  the host on which they run. Where host directories largely contain
+  slight variations of duplicate configuration, provides a templating
+  mechanism for generating configuration from a template directory
+  (marked by `.tpl` suffix). Files in the host directories conform to
+  input file names recognized by the test Wrappers and trigger Wrapper
+  execution when present.
 
 
 ```
-[etceuser@host]$ tree -d rfpipe.basic.published
-rfpipe.basic.published
+[etceuser@host]$ tree emane-tests/regression/internal/rfpipe/basic
+tree emane-tests/regression/internal/rfpipe/basic
+emane-tests/regression/internal/rfpipe/basic
+|__ doc
+|   |__ pastresults.xml
 |__ helper
 |   |__ emanephyinit.eel
-|__ node-001
-|   |__ mgen.script
-|   |__ otestpointd.xml
-|   |__ otestpoint-recorder.xml
-|   |__ platform.xml
-|   |__ probe-emane-physicallayer.xml
-|   |__ probe-emane-rfpipe.xml
-|   |__ probe-emane-virtualtransport.xml
-|   |__ rfpipemac.xml
-|   |__ rfpipenem.xml
-|   |__ rfpipepcr.xml
-|   |__ transvirtual.xml
-|__ node-002
-|   |__ mgen.script
-|   |__ otestpointd.xml
-|   |__ otestpoint-recorder.xml
-|   |__ platform.xml
-|   |__ probe-emane-physicallayer.xml
-|   |__ probe-emane-rfpipe.xml
-|   |__ probe-emane-virtualtransport.xml
-|   |__ rfpipemac.xml
-|   |__ rfpipenem.xml
-|   |__ rfpipepcr.xml
-|   |__ transvirtual.xml
-|__ node-003
-|   |__ mgen.script
-|   |__ otestpointd.xml
-|   |__ otestpoint-recorder.xml
-|   |__ platform.xml
-|   |__ probe-emane-physicallayer.xml
-|   |__ probe-emane-rfpipe.xml
-|   |__ probe-emane-virtualtransport.xml
-|   |__ rfpipemac.xml
-|   |__ rfpipenem.xml
-|   |__ rfpipepcr.xml
-|   |__ transvirtual.xml
-|__ node-004
+|__ node.tpl
+|   |__ emaneshsnapshot.flag
 |   |__ mgen.script
 |   |__ otestpointd.xml
 |   |__ otestpoint-recorder.xml
