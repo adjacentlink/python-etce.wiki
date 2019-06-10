@@ -1,7 +1,7 @@
 ### 1.2.1
 
 * Move etce-wrappers-emane into this project as a namespace package
-  'etcewrappers'. The [etce-wrappers-emane](https://github.com/adjacentlink/etce-wrappers-emane)
+  `etcewrappers`. The [etce-wrappers-emane](https://github.com/adjacentlink/etce-wrappers-emane)
   project is deprecated and will be removed on the next ETCE release.
 
 * SSH connection is revised in several ways. ETCE no longer tries to
@@ -10,35 +10,35 @@
   line argument, the `~/.ssh/config` file or via the default RSA key
   name `~/.ssh/id_rsa`. ETCE will prompt for the key passphrase if
   required. ETCE will populate the `~/.ssh/known_hosts` file for new
-  hosts when permitted by the user. The `etce-populate-knownhosts`
-  helper script, renamed `etce-check-connection` also populates
-  `known_hosts` to verify connectivity outside of running a test.
+  hosts when permitted by the user. The `etce-check-connection` helper
+  script (formerly `etce-populate-knownhosts`) can be used to verify
+  SSH connectivity and update `known_hosts` outside of running a test.
 
 * Replace ETCE_HOSTNAME_FORMAT configuration parameter with
   TEMPLATE_HOSTNUMBER_DIGITS. Change default naming of test
   subdirectories generated from a template directory to use the name
   of the template directory with a numeric suffix field that is
-  TEMPLATE_HOSTNUMBER_DIGITS wide. Retain temlate directory attribute
-  hostname_format to override default naming.
+  TEMPLATE_HOSTNUMBER_DIGITS wide. Retain template directory attribute
+  `hostname_format` to override default naming.
 
-* Remove TEMPLATE_DIRECTORY_SUFFIX from example etce.conf file. "tpl"
+* Remove TEMPLATE_DIRECTORY_SUFFIX from example etce.conf file. `tpl`
   remains the default template directory suffix.
 
 * Trigger user-friendly error when a test directory is missing a
-  template directory referenced in/required by the text.xml file.
+  template directory referenced in/required by the `text.xml` file.
 
-* Remove etce-hello and etce-kill scripts, rarely used.
+* Remove `etce-hello` and `etce-kill` scripts, rarely used.
 
-* Remove forcelxcroot option from etce-lxc. etce-lxc removes the
+* Remove forcelxcroot option from `etce-lxc`. `etce-lxc` removes the
   contents of WORK_DIRECTORY/lxcroot when it detects previous
   configuration there.
 
-* In LXC Plan File, change bridge "persistent" attribute from required
+* In LXC Plan File, change bridge `persistent` attribute from required
   to optional with default "False". The persistent attribute signals
   whether the bridge is under ETCE control. The default value covers
   the usual case - that ETCE creates and destroys the bridge.
 
-* Add lxc 2 to 3 lxc.console to lxc.console.path conversion.
+* Add lxc 2 to 3 `lxc.console` to `lxc.console.path` conversion.
 
 * Change sshclient collect method to ignore data collection when the
   target source node is local and the source and destination
