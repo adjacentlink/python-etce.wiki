@@ -1,6 +1,6 @@
 Welcome to the python-etce wiki!
 
-Latest stable version: 1.1.3
+Latest stable version: 1.2.1
 
 [[Release Notes]]
 
@@ -9,15 +9,17 @@ framework for efficiently writing and running
 [EMANE](https://github.com/adjacentlink/emane) emulations. ETCE was
 initially developed as Adjacent Link's internal tool for performing
 EMANE regression tests. It's goal is to standardize and automate emulation
-workflow:
+workflow. The terms *test* and *emulation* are used interchangeably.
 
-* Establish a concise and uniform format for defining emulations.
-* Control emulation applications across distributed hosts.
-* Provide a standard method for adding new applications to automated control.
-* Maintain a clear boundary between test configuration and code.
-* Automate batch testing so users can conveniently run multiple
-  iterations of any set of emulations from one command.
-* Collect and organize test outputs.
+* Establish a concise and uniform [format](Using-ETCE) for defining
+  tests. Test configuration is clearly separated from application
+  code.
+* Control emulation applications across distributed hosts via SSH.
+* Provide a [modular plug-in mechanism](Extending-ETCE) for adding new
+  applications to automated control.
+* Automate batch testing so any set of tests can be run multiple times
+  from one command.
+* Collect and organize test outputs in a standardized format.
 
 Some key ideas:
 
@@ -35,15 +37,14 @@ Some key ideas:
   subdirectories named by worker node hostname. To minimize
   configuration effort, a Test Directory may generate configuration
   files from templates and/or inherit from a base directory of common
-  configuration files.ETCE uses the
+  configuration files. ETCE uses the
   [Mako](http://www.makotemplates.org/) library for templating.
 
 * ETCE controls applications on worker nodes through ETCE Wrappers. An
-  [*ETCE Wrapper*](Extending-ETCE) is a dynamically loadable Python module
-  that implements a common `Wrapper` API and encapsulates the
+  [*ETCE Wrapper*](Extending-ETCE) is a dynamically loadable Python
+  module that implements a common `Wrapper` API and encapsulates the
   specifics of configuring, starting and stopping an application. ETCE
   ships with a set of Wrappers useful for running EMANE
   emulations. All Wrappers are contained in the Python `etcewrappers`
-  namespace. Users are encouraged to extend ETCE by writing their own
-  wrappers.
+  namespace. Users may extend ETCE by writing their own wrappers.
 
