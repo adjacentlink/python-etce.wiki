@@ -1,10 +1,9 @@
 An *ETCE Wrapper* encapsulates the details of configuring, starting
 and stopping a single application (the *wrapped* application).  Each
 Wrapper is a Python class that inherits from the common `Wrapper` base
-class. Wrappers are installed in a known (configurable) location on
-ETCE Field Nodes.  The Control Node dynamically loads wrappers to
-start and stop applications on Field members. Users extend ETCE by
-writing Wrappers for new applications.
+class. The Control Node dynamically loads wrappers to start and stop
+applications on Field members. Users extend ETCE by writing Wrappers
+for new applications.
 
 
 ```Python
@@ -98,7 +97,23 @@ class Top(Wrapper):
         ctx.stop()
 ```
 
-Use the `etce-wrapper` application to query details about installed wrappers.
+
+Wrappers are installed in the [`etcewrappers`](https://github.com/adjacentlink/python-etce/tree/master/etcewrappers) Python namespace package.
+They are grouped into sub-packages. For example on Ubuntu the Wrappers provided with ETCE are found here:
+
+```
+[etceuser@host]$ tree -d /usr/lib/python2.7/dist-packages/etcewrappers
+/usr/lib/python2.7/dist-packages/etcewrappers
+|-- emane
+|-- lte
+|-- ostatistic
+|-- otestpoint
+`-- utils
+```
+
+Users may extend ETCE by adding Wrappers to their own sub-package. Use
+the `etce-wrapper` application to query details about installed
+wrappers.
 
 ```
 [etceuser@host]$ etce-wrapper list
