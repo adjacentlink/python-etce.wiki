@@ -16,57 +16,57 @@ latest non-stable source.
 ### Centos 7
 
 ```
-[etceuser@host]$ sudo yum install automake autotools libtool make rpm-build python-setuptools epel-release
+[you@host]$ sudo yum install automake autotools libtool make rpm-build python-setuptools epel-release
 
-[etceuser@host]$ git clone https://github.com/adjacentlink/python-etce
-[etceuser@host]$ cd python-etce
-[etceuser@host]$ ./autogen.sh
-[etceuser@host]$ ./configure
-[etceuser@host]$ make rpm
-[etceuser@host]$ sudo yum install dist/python-etce-*.rpm
+[you@host]$ git clone https://github.com/adjacentlink/python-etce
+[you@host]$ cd python-etce
+[you@host]$ ./autogen.sh
+[you@host]$ ./configure
+[you@host]$ make rpm
+[you@host]$ sudo yum install dist/python-etce-*.rpm
 ```
 
 ### Fedora 29
 
 ```
-[etceuser@host]$ sudo dnf -y install libtool automake autoconf rpm-build python2-setuptools
+[you@host]$ sudo dnf -y install libtool automake autoconf rpm-build python2-setuptools
 
-[etceuser@host]$ git clone https://github.com/adjacentlink/python-etce
-[etceuser@host]$ cd python-etce
-[etceuser@host]$ ./autogen.sh
-[etceuser@host]$ ./configure
-[etceuser@host]$ make rpm
-[etceuser@host]$ sudo dnf install dist/python-etce-*.rpm
+[you@host]$ git clone https://github.com/adjacentlink/python-etce
+[you@host]$ cd python-etce
+[you@host]$ ./autogen.sh
+[you@host]$ ./configure
+[you@host]$ make rpm
+[you@host]$ sudo dnf install dist/python-etce-*.rpm
 ```
 
 
 ### Ubuntu 16.04
 
 ```
-[etceuser@host]$ sudo apt-get install libtool autoconf automake debhelper python-setuptools python-stdeb
+[you@host]$ sudo apt-get install libtool autoconf automake debhelper python-setuptools python-stdeb
 
-[etceuser@host]$ git clone https://github.com/adjacentlink/python-etce
-[etceuser@host]$ cd python-etce
-[etceuser@host]$ ./autogen.sh
-[etceuser@host]$ ./configure
-[etceuser@host]$ make deb
-[etceuser@host]$ sudo dpkg -i deb_dist/python-etce_*.deb
-[etceuser@host]$ sudo apt-get install -f
+[you@host]$ git clone https://github.com/adjacentlink/python-etce
+[you@host]$ cd python-etce
+[you@host]$ ./autogen.sh
+[you@host]$ ./configure
+[you@host]$ make deb
+[you@host]$ sudo dpkg -i deb_dist/python-etce_*.deb
+[you@host]$ sudo apt-get install -f
 ```
 
 
 ### Ubuntu 18.04
 
 ```
-[etceuser@host]$ sudo apt-get install libtool autoconf automake debhelper python-setuptools python-stdeb
+[you@host]$ sudo apt-get install libtool autoconf automake debhelper python-setuptools python-stdeb
 
-[etceuser@host]$ git clone https://github.com/adjacentlink/python-etce
-[etceuser@host]$ cd python-etce
-[etceuser@host]$ ./autogen.sh
-[etceuser@host]$ ./configure
-[etceuser@host]$ make deb
-[etceuser@host]$ sudo dpkg -i deb_dist/python-etce_*.deb
-[etceuser@host]$ sudo apt-get install -f
+[you@host]$ git clone https://github.com/adjacentlink/python-etce
+[you@host]$ cd python-etce
+[you@host]$ ./autogen.sh
+[you@host]$ ./configure
+[you@host]$ make deb
+[you@host]$ sudo dpkg -i deb_dist/python-etce_*.deb
+[you@host]$ sudo apt-get install -f
 ```
 
 
@@ -93,15 +93,15 @@ operation. Use `ssh-keygen` to generate a new key. The example below
 creates a 4096 bit key named `your_key_name`:
 
 ```
-[etceuser@host]$ ssh-keygen -b 4096 -m PEM -t rsa
+[you@host]$ ssh-keygen -b 4096 -m PEM -t rsa
 Generating public/private rsa key pair.
-Enter file in which to save the key (/home/etceuser/.ssh/id_rsa): /home/etceuser/.ssh/your_key_name
+Enter file in which to save the key (/home/you/.ssh/id_rsa): /home/you/.ssh/your_key_name
 Enter passphrase (empty for no passphrase):
 Enter same passphrase again:
-Your identification has been saved in /home/etceuser/.ssh/your_key_name.
-Your public key has been saved in /home/etceuser/.ssh/your_key_name.pub.
+Your identification has been saved in /home/you/.ssh/your_key_name.
+Your public key has been saved in /home/you/.ssh/your_key_name.pub.
 The key fingerprint is:
-SHA256:9JFmGq+mv9qzW+g/bYPI/0TdTM2zsm9TQffkPgniN8o etceuser@host
+SHA256:9JFmGq+mv9qzW+g/bYPI/0TdTM2zsm9TQffkPgniN8o you@host
 The key's randomart image is:
 +---[RSA 4096]----+
 |                 |
@@ -115,9 +115,9 @@ The key's randomart image is:
 |      ooBBo+.....|
 +----[SHA256]-----+
 
-[etceuser@host]$ ls -1 /home/etceuser/.ssh/your_key_name*
-/home/etceuser/.ssh/your_key_name
-/home/etceuser/.ssh/your_key_name.pub
+[you@host]$ ls -1 /home/you/.ssh/your_key_name*
+/home/you/.ssh/your_key_name
+/home/you/.ssh/your_key_name.pub
 ```
 
 ### Add The Key To `authorized_keys`
@@ -134,9 +134,9 @@ through the tutorial, add your public key to the `authorized_keys`
 file for yourself and for root:
 
 ```
-[etceuser@host]$ cat /home/etceuser/.ssh/your_key_name.pub >> /home/etceuser/.ssh/authorized_keys
-[etceuser@host]$ sudo su -
-[etceuser@host]$ cat /home/etceuser/.ssh/your_key_name.pub >> /root/.ssh/authorized_keys
+[you@host]$ cat /home/you/.ssh/your_key_name.pub >> /home/you/.ssh/authorized_keys
+[you@host]$ sudo su -
+[you@host]$ cat /home/you/.ssh/your_key_name.pub >> /root/.ssh/authorized_keys
 ```
 
 ### SSH Config
