@@ -72,28 +72,28 @@ latest non-stable source.
 
 ## SSH Configuration
 
-ETCE connects to worker nodes via SSH using public key authentication.
-This section decribes the steps for configuring SSH to use with
+ETCE connects to worker nodes using SSH with public key authentication.
+This section decribes the steps for configuring SSH for use with
 ETCE. Consult the `ssh-keygen`, `sshd` and `ssh_config` man pages for
 detailed information.
 
 It's important to note that ETCE uses
-[Paramiko](http://www.paramiko.org/) to implement SSH client side
-connections. The Paramiko based client is not identical to the `ssh`
+[Paramiko](http://www.paramiko.org/) to make SSH connections to worker
+nodes.  The ETCE Paramiko based SSH client is not identical to the `ssh`
 command line application. To support the versions of Paramiko
 available on target Linux distros, the ETCE client imposes some SSH
-configuration restrictions. These are noted in the discussion below.
+configuration restrictions. These are noted below.
 
 
 ### Generate an RSA Public Key
 
-ETCE requires an [RSA
+ETCE requires a [PEM format](https://github.com/paramiko/paramiko/issues/602) [RSA
 key](https://github.com/paramiko/paramiko/issues/865) for
 operation. Use `ssh-keygen` to generate a new key. The example below
 creates a 4096 bit key named `your_key_name`:
 
 ```
-[etceuser@host]$ ssh-keygen -b 4096 -t rsa
+[etceuser@host]$ ssh-keygen -b 4096 -m PEM -t rsa
 Generating public/private rsa key pair.
 Enter file in which to save the key (/home/etceuser/.ssh/id_rsa): /home/etceuser/.ssh/your_key_name
 Enter passphrase (empty for no passphrase):
@@ -153,7 +153,7 @@ Host *
   HashKnownHosts no
   HostKeyAlgorithms ssh-rsa
   PreferredAuthentications publickey
-  IdentityFile /home/etceuser/.ssh/your_key_name
+  IdentityFile /home/you/.ssh/your_key_name
 ```
 
 The `PreferredAuthentications` and `IdentityFile` parameters configure
