@@ -59,7 +59,7 @@ An ETCE Test Directory:
 
 
 ```
-[etceuser@host]$ tree emane-tests/regression/internal/rfpipe/basic
+[you@host]$ tree emane-tests/regression/internal/rfpipe/basic
 tree emane-tests/regression/internal/rfpipe/basic
 emane-tests/regression/internal/rfpipe/basic
 |__ doc
@@ -88,7 +88,7 @@ details. `etce-test` walks the provided path to discover all Test
 Directories contained in the directory tree.
 
 ```
-[etceuser@host]$ etce-test list emane-tests/regression/internal
+[you@host]$ etce-test list emane-tests/regression/internal
 80211abg.basic
 80211abg.flowcontrol
 80211abg.ipv6_p2p_uni
@@ -105,7 +105,7 @@ rfpipe.mobility_rssi
 rfpipe.p2p_uni
 rfpipe.runtimeconfig
 
-[etceuser@host]$ etce-test list -v emane-tests/regression/internal rfpipe.basic
+[you@host]$ etce-test list -v emane-tests/regression/internal rfpipe.basic
 ------------
 rfpipe.basic
 ------------

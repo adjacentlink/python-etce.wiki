@@ -102,7 +102,7 @@ Wrappers are installed in the [`etcewrappers`](https://github.com/adjacentlink/p
 They are grouped into sub-packages. For example on Ubuntu the Wrappers provided with ETCE are found here:
 
 ```
-[etceuser@host]$ tree -d /usr/lib/python2.7/dist-packages/etcewrappers
+[you@host]$ tree -d /usr/lib/python2.7/dist-packages/etcewrappers
 /usr/lib/python2.7/dist-packages/etcewrappers
 |-- emane
 |-- lte
@@ -116,7 +116,7 @@ the `etce-wrapper` application to query details about installed
 wrappers.
 
 ```
-[etceuser@host]$ etce-wrapper list
+[you@host]$ etce-wrapper list
 emane.emane
 emane.emanecommand
 emane.emaneeventservice
@@ -128,7 +128,7 @@ utils.sysctlutil
 utils.top
 utils.zebra
 
-[etceuser@host]$ etce-wrapper list -v utils.top
+[you@host]$ etce-wrapper list -v utils.top
 ---------
 utils.top
 ---------
