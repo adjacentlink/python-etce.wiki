@@ -12,8 +12,7 @@ EMANE regression tests. It's goal is to standardize and automate emulation
 workflow. The terms *test* and *emulation* are used interchangeably.
 
 * Establish a concise and uniform [format](Using-ETCE) for defining
-  tests. Test configuration is clearly separated from application
-  code.
+  tests. Test definitions contain configuration, not code.
 * Control emulation applications across distributed hosts via SSH.
 * Provide a [modular plug-in mechanism](Extending-ETCE) for adding new
   applications to automated control.
