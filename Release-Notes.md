@@ -1,3 +1,21 @@
+### 1.2.2 (October 2019)
+
+* Add support for Python 3. Package build defaults to Python 3. Use the configure option
+  --with-python2 to build Python 2 packages.
+
+* Modify package building to build rpm and deb directly without
+  distutils.
+
+* Add CentOS 8 rpm spec support.
+
+* Handle ssh connection failure for the case where `~/.ssh/known_hosts`
+  file doesn't exist, by quitting and prompting user to create it.
+
+* Fix LTE UE wrapper PID calculation.
+
+* Add emane-spectrum-monitor wrapper.
+
+
 ### 1.2.1
 
 * Move etce-wrappers-emane into this project as a namespace package
@@ -45,8 +63,6 @@
   file/directory are the same - the transfer is unnecessary.
 
 * Incorporate fix from [pull request 3](https://github.com/adjacentlink/python-etce/pull/3).
-
-
 
 
 ### 1.1.3
