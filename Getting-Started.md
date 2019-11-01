@@ -10,6 +10,11 @@ The *master* branch always contains the latest release.  Older
 versions are available as tags. Use the *develop* branch to access the
 latest non-stable source.
 
+Version 1.2.2 added Python 3 support. Packages are built for Python 3
+by default. Use the configure `--with-python2` option to build for
+Python 2. The directions below build for the Python version displayed
+by `/usr/bin/python --version` for the given Linux distro.
+
 ===
 
 
@@ -21,12 +26,13 @@ latest non-stable source.
 [you@host]$ git clone https://github.com/adjacentlink/python-etce
 [you@host]$ cd python-etce
 [you@host]$ ./autogen.sh
-[you@host]$ ./configure
+[you@host]$ ./configure --with-python2
 [you@host]$ make rpm
 [you@host]$ sudo yum install dist/python-etce-*.rpm
 ```
 
-### Fedora 29
+
+### Fedora 31
 
 ```
 [you@host]$ sudo dnf -y install libtool automake autoconf rpm-build python2-setuptools
@@ -40,7 +46,7 @@ latest non-stable source.
 ```
 
 
-### Ubuntu 16.04
+### Ubuntu 16.04 and 18.04
 
 ```
 [you@host]$ sudo apt-get install libtool autoconf automake debhelper python-setuptools python-stdeb
@@ -48,22 +54,7 @@ latest non-stable source.
 [you@host]$ git clone https://github.com/adjacentlink/python-etce
 [you@host]$ cd python-etce
 [you@host]$ ./autogen.sh
-[you@host]$ ./configure
-[you@host]$ make deb
-[you@host]$ sudo dpkg -i deb_dist/python-etce_*.deb
-[you@host]$ sudo apt-get install -f
-```
-
-
-### Ubuntu 18.04
-
-```
-[you@host]$ sudo apt-get install libtool autoconf automake debhelper python-setuptools python-stdeb
-
-[you@host]$ git clone https://github.com/adjacentlink/python-etce
-[you@host]$ cd python-etce
-[you@host]$ ./autogen.sh
-[you@host]$ ./configure
+[you@host]$ ./configure --with-python2
 [you@host]$ make deb
 [you@host]$ sudo dpkg -i deb_dist/python-etce_*.deb
 [you@host]$ sudo apt-get install -f

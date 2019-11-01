@@ -2,7 +2,7 @@ An *ETCE Wrapper* encapsulates the details of configuring, starting
 and stopping a single application (the *wrapped* application).  Each
 Wrapper is a Python class that inherits from the common `Wrapper` base
 class. The Control Node dynamically loads wrappers to start and stop
-applications on Field members. Users extend ETCE by writing Wrappers
+applications on worker nodes. Users extend ETCE by writing Wrappers
 for new applications.
 
 
@@ -68,6 +68,8 @@ Here is an example for running the Linux `top`:
 class Top(Wrapper):
     """
     Periodically log information from the Linux "top" command.
+    The input file is an empty file (a "flag"). The wrapper runs
+    top when the file is present.
     """
     def register(self, registrar):
         registrar.register_argument('periodsecs',
@@ -86,9 +88,10 @@ class Top(Wrapper):
 
         periodsecs = ctx.args.periodsecs
         
-        command = 'top -b -d%s' % periodsecs
+        argstr = '-b -d%s' % periodsecs
 
-        ctx.daemonize(command,
+        ctx.daemonize('top',
+                      argstr,
                       starttime=ctx.args.starttime,
                       stdout=ctx.args.outfile)
 
