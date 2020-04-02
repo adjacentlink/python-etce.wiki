@@ -1,3 +1,24 @@
+### 1.2.3 (April 2020)
+
+* Change emanephyinit wrapper to use the same syntax as location
+  events as the emaneeventservice. Location events are always sent to
+  all nodes. This breaks backward compatibility with existing
+  scripts. Add antennaprofile sentences that match emaneeventservice
+  format.
+
+* Update iperf wrappers. Use -D option to run server as daemon
+  natively. Add -o option to client and server to log report to output
+  file. Rename input files.
+
+* Add user friendly error message for case when an overlay value is not found
+  when launching containers.
+
+* When printing exceptions, replace exception.message with str(exception).
+
+* Fix distro dependent and python version dependent package names in
+  debian rules and rpm spec file.
+
+
 ### 1.2.2 (October 2019)
 
 * Add support for Python 3. Package build defaults to Python 3. Use the configure option
