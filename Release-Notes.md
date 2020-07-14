@@ -1,3 +1,34 @@
+### 1.2.4 (July 2020)
+
+* Add user friendly error messages for trying to start and stop LXC
+  container without superuser euid.
+
+* Add protective code to prevent launching containers for an LXC Plan
+  File with a container element that reference a non-existent
+  container template.
+
+* Export smcrouted -N option in smcroute wrapper.
+
+* Allow one template directory to be used multiple times in a test
+  file.
+
+* Fix platform_dist call.
+
+* In generating LXC configuration, remove flags=up config item for the
+  loopback device. lxc-execute fails with that in place, first seen on
+  LXC v4.02 on Ubuntu 20.04.
+
+* Conditionally use distro.linux_distribution as a substitute for
+  platform.dist method which is removed in python 3.8.
+
+* Add net-tools dependency.
+
+* Fix shebang replacement for deb builds on ubuntu 20.04.
+
+* Relax test file schema to allow any order of overlay and overlaylist
+  elements.
+
+
 ### 1.2.3 (April 2020)
 
 * Change emanephyinit wrapper to use the same syntax as location
