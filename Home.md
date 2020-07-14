@@ -1,8 +1,10 @@
 Welcome to the python-etce wiki!
 
-Latest stable version: 1.2.3
+Latest stable version: 1.2.4
 
 [[Release Notes]]
+
+
 
 ETCE is the Extendable Test Control Environment, a Pure Python
 framework for efficiently writing and running
