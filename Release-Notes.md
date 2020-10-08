@@ -1,3 +1,38 @@
+### 1.2.5 (October 2020)
+
+* Change the names of the output files that the openstatistic snapshot
+  wrapper writes to.
+
+* Migrated deb build support to Python 3 only.
+
+* In etce-test:
+
+    Reorder etce-test run to call (optional) hookscript before trying
+    to create to test clients. One intention for hookscript is to
+    allow starting and stopping lxc container at the beginning and end
+    of each test.
+
+    Set default delaysecs value to 60 seconds.
+
+    Add configfile existence and validation check before running any tests.
+
+    Add missing "file" print keyword for some stderr messages.
+
+* Add google cloudbuild yaml and Dockerfile(s).
+
+* Remove net-tools dependency. Motivated by removal of bridge-utils
+  package from Centos 8.
+
+* Make user friendly error for instance of etce-test configuration
+  file has incorrect syntax.
+
+* For python3, fix pruning of unused template directories when
+  publishing a test.
+
+* Fix timeutils bug that causes a testing failure when a test start to
+  end time bridges datetime day rollover at midnight.
+
+
 ### 1.2.4 (July 2020)
 
 * Add user friendly error messages for trying to start and stop LXC

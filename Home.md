@@ -1,6 +1,6 @@
 Welcome to the python-etce wiki!
 
-Latest stable version: 1.2.4
+Latest stable version: 1.2.5
 
 [[Release Notes]]
 
