@@ -1,3 +1,13 @@
+### 1.2.6 (2020-11-25)
+
+* For emanephyinit wrapper - fix antenna profile and fading selection
+  events to be broadcast to all nems.
+
+* Add protective coding to check for existence of bridge
+  multicast_snooping kernel parameter before trying to set it.
+  Resolves [Issue 7](https://github.com/adjacentlink/python-etce/issues/7).
+
+
 ### 1.2.5 (October 2020)
 
 * Change the names of the output files that the openstatistic snapshot
