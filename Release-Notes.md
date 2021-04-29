@@ -1,4 +1,4 @@
-### 1.2.7 (2021-04-29)
+### 1.2.8 (2021-04-29)
 
 * Add etceanalytics and etceanalyzers packages and related scripts.
   etce-analyze-session operates on a directory of etce test outputs to
