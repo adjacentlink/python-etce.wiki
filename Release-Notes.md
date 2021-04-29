@@ -1,3 +1,55 @@
+### 1.2.7 (2021-04-29)
+
+* Add etceanalytics and etceanalyzers packages and related scripts.
+  etce-analyze-session operates on a directory of etce test outputs to
+  generate tidy sqlite3 or csv datasets of mgen, opentestpoint and
+  emane configuration data. New analyzers can be added as dynamically
+  loadable plugins and added to etceanalyzers.  Several scripts are
+  added to plot mgen, opentestpoint system and lte data.
+
+* Bug fixes
+
+    Only copy template directories that are part of the current test to
+    the merge directory.
+
+    Provide substitute scatterplot implementation for seaborn versions
+    prior to 0.11.
+
+    Remove overlaycsv element from test file schema - unused.
+
+    Fix the full wrapper name determined when loading a wrapper for the
+    case where no package is specified.
+
+    Make user friendly error message for case where the steps.xml file
+    does not validate against the schema.
+
+    Add improved error messages for etce-test list when provided
+    directory is not found.
+
+    Fix bug that causes wrappers to store their module relative name,
+    rather than their fully scoped name, when loaded from a step file
+    with "using" directives. The bug manifests when a wrapper scoped
+    argument is specified in a config file it is not passed to the
+    wrapper because of name mismatch; the config file uses the fully
+    scoped name.
+
+* Add google cloudbuild configuration to automatically perform package
+  builds for supported distros on develop branch commits.
+
+* Add epochtimestamp argument to mgen wrapper (default
+  off). epochtimestamp will configure mgen to log Unix epoch
+  timestamps rather than HH:MM:SS.sssssss format which avoids midnight
+  rollover and local vs. UTC time complications.
+
+* Lint whitespace and docstring improvements.
+
+* Set etce-test publish logdirectory arg default value to /tmp.
+
+* Add utils interfacecheck and socketcheck wrappers to generically
+  check for the presence of an network interface or listening
+  socket independent of the application instantiating them.
+
+
 ### 1.2.6 (2020-11-25)
 
 * For emanephyinit wrapper - fix antenna profile and fading selection

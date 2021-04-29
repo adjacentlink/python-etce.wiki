@@ -24,7 +24,7 @@ their default values.
 # ETCE configuration values are placed in the "etce"
 # section. The "overlays" section is used to specify
 # site specific values that will be can be
-# substituted for test file template variables. 
+# substituted for test file template variables.
 #
 ##################################################
 
@@ -71,7 +71,7 @@ their default values.
 # This built-in subdirectory name format may
 # be overridden by the 'hostname_format' attribute
 # of the directory element in the test.xml file.
-# 
+#
 # When generating configuration files from templates,
 # ETCE relies on overlay template values specified
 # in the overlays section (below) and in the Test
