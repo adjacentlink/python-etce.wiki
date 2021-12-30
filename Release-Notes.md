@@ -7,18 +7,9 @@
 
 ### 1.2.9 (2021-10-13)
 
-* Fix spec file to include etce-lte-connected-rnti-vs-time script.
-
 * Add endpoint argument to ostatistic snapshot wrapper.
 
-* Guard against missing tx table in mgen analysis. Add various
-  exception handling cases to graphing routines, especially for cases
-  where the target dataframe may not exist.
-
-* Handle case of a trial with no completions in
-  etce-mgen-completions-by-flow.
-
-* Change mgen wrapper epochtimestamp argument default value to True -
+* Change MGEN wrapper epochtimestamp argument default value to True -
   do run mgen with epochtimestamp option by default.
 
 * Add new ETCE reserved overlays "etce_indices" and
@@ -70,10 +61,6 @@
        </otestpoint-broker>
 ```
 
-* Add debian/source/format and set it to "3.0 (native)".
-
-* Quiet pandas warning regarding concatenating unsorted DataFrames.
-
 * Change srsue-emane wrapper pidincrement to 1 to align daemonized PID
   saved to lockfile with actualy process PID.
 
@@ -82,26 +69,36 @@
 * Add keepgoing option to etce-analyze-session to log errors without
   quitting during analysis.
 
-* Fix warning of editing a pandas DataFrame slice in the mgen analyzer
-  when removing rxflow subscriptions with no corresponding txflow.
+* Various changes for MGEN analysis:
 
-* mgen analyzer changes:
+  1. Guard against missing Tx table. Add various exception handling
+     cases to graphing routines, especially for cases where the target
+     DataFrame may not exist.
 
-    1. change default flowid format to 3 digits for nodeid and 2 for
-       flowid (0:3:2)
+  2. Handle case of a trial with no completions in
+     etce-mgen-completions-by-flow.
 
-    2. ignore any flows that a node registers to listen for, but are not
-       actually transmitted by any node in the scenario
+  3. Fix warning of editing a pandas DataFrame slice in the
+     when removing rxflow subscriptions with no corresponding
+     txflow.
+
+  4. Change default flowid format to 3 digits for nodeid and 2 for
+     flowid (0:3:2)
+
+  5. Ignore any flows that a node registers to listen for but are not
+     actually transmitted by any node in the scenario
+
+* Add debian/source/format and set it to "3.0 (native)".
 
 
 ### 1.2.8 (2021-04-29)
 
 * Add etceanalytics and etceanalyzers packages and related scripts.
   etce-analyze-session operates on a directory of etce test outputs to
-  generate tidy sqlite3 or csv datasets of mgen, opentestpoint and
+  generate tidy sqlite3 or csv datasets of MGEN, opentestpoint and
   emane configuration data. New analyzers can be added as dynamically
   loadable plugins and added to etceanalyzers.  Several scripts are
-  added to plot mgen, opentestpoint system and lte data.
+  added to plot MGEN, opentestpoint system and lte data.
 
 * Bug fixes
 
