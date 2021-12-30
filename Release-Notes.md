@@ -1,3 +1,99 @@
+### 1.2.10 (2021-12-30)
+
+* Migrate ci builds from Fedora 33 to 35.
+
+* Remove duplicate dependency.
+
+
+### 1.2.9 (2021-10-13)
+
+* Fix spec file to include etce-lte-connected-rnti-vs-time script.
+
+* Add endpoint argument to ostatistic snapshot wrapper.
+
+* Guard against missing tx table in mgen analysis. Add various
+  exception handling cases to graphing routines, especially for cases
+  where the target dataframe may not exist.
+
+* Handle case of a trial with no completions in
+  etce-mgen-completions-by-flow.
+
+* Change mgen wrapper epochtimestamp argument default value to True -
+  do run mgen with epochtimestamp option by default.
+
+* Add new ETCE reserved overlays "etce_indices" and
+  "etce_TEMPLATENAME_indices" which contain the values of template
+  indices values specified in test.xml. The overlay values are comma
+  separated strings of the indices provided.
+
+  As an example, the test.xml snippet:
+
+```xml
+      <templates indices="1-4,101-102">
+        <directory name="ue" indices="1-4"/>
+        <directory name="enb" indices="101-102"/>
+        <directory name="epc" indices="1"/>
+      </templates>
+```
+
+  generates mako template variable/value pairs:
+
+```
+        etce_indices="1,2,3,4,101,102"
+        etce_ue_indices="1,2,3,4"
+        etce_enb_indices="101,102"
+        etce_epc_indices="1"
+```
+
+  The indices are added to provide mako loop variables helpful for
+  generating configuration that automatically adapts to changes in
+  number of nodes - as an example here is an OpenTestpoint Broker
+  template configuration file that uses the indices values to create a
+  testpoint connection to all nodes from the example above:
+
+```xml
+       <otestpoint-broker discovery="0.0.0.0:9001" publish="0.0.0.0:9002">
+          <!-- epcs -->
+       % for epc in etce_epc_indices.split(','):
+          <testpoint discovery="10.76.1.${epc}:8881" publish="10.76.1.${epc}:8882"/>
+       % endfor
+
+         <!-- enbs -->
+       % for enb in etce_enb_indices.split(','):
+         <testpoint discovery="10.76.1.${enb}:8881" publish="10.76.1.${enb}:8882"/>
+       % endfor
+
+       <!-- ues -->
+       % for ue in etce_ue_indices.split(','):
+         <testpoint discovery="10.76.1.${ue}:8881" publish="10.76.1.${ue}:8882"/>
+       % endfor
+       </otestpoint-broker>
+```
+
+* Add debian/source/format and set it to "3.0 (native)".
+
+* Quiet pandas warning regarding concatenating unsorted DataFrames.
+
+* Change srsue-emane wrapper pidincrement to 1 to align daemonized PID
+  saved to lockfile with actualy process PID.
+
+* Add etce-lte-connected-rnti-vs-time script.
+
+* Add keepgoing option to etce-analyze-session to log errors without
+  quitting during analysis.
+
+* Fix warning of editing a pandas DataFrame slice in the mgen analyzer
+  when removing rxflow subscriptions with no corresponding txflow.
+
+* mgen analyzer changes:
+
+    1. change default flowid format to 3 digits for nodeid and 2 for
+       flowid (0:3:2)
+
+    2. ignore any flows that a node registers to listen for, but are not
+       actually transmitted by any node in the scenario
+
+
 ### 1.2.8 (2021-04-29)
 
 * Add etceanalytics and etceanalyzers packages and related scripts.
