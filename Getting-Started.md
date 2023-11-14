@@ -18,24 +18,10 @@ by `/usr/bin/python --version` for the given Linux distro.
 ===
 
 
-### Centos 7
+### Rocky Linux 8
 
 ```
-[you@host]$ sudo yum install automake autotools libtool make rpm-build python-setuptools epel-release
-
-[you@host]$ git clone https://github.com/adjacentlink/python-etce
-[you@host]$ cd python-etce
-[you@host]$ ./autogen.sh
-[you@host]$ ./configure --with-python2
-[you@host]$ make rpm
-[you@host]$ sudo yum install dist/python-etce-*.rpm
-```
-
-
-### Fedora 31
-
-```
-[you@host]$ sudo dnf -y install libtool automake autoconf rpm-build python2-setuptools
+[you@host]$ sudo dnf install automake autotools libtool make rpm-build python-setuptools epel-release
 
 [you@host]$ git clone https://github.com/adjacentlink/python-etce
 [you@host]$ cd python-etce
@@ -46,7 +32,7 @@ by `/usr/bin/python --version` for the given Linux distro.
 ```
 
 
-### Ubuntu 16.04 and 18.04
+### Ubuntu 20.04 and 22.04
 
 ```
 [you@host]$ sudo apt-get install libtool autoconf automake debhelper python-setuptools python-stdeb
@@ -54,7 +40,7 @@ by `/usr/bin/python --version` for the given Linux distro.
 [you@host]$ git clone https://github.com/adjacentlink/python-etce
 [you@host]$ cd python-etce
 [you@host]$ ./autogen.sh
-[you@host]$ ./configure --with-python2
+[you@host]$ ./configure
 [you@host]$ make deb
 [you@host]$ sudo dpkg -i deb_dist/python-etce_*.deb
 [you@host]$ sudo apt-get install -f
